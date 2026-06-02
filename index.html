@@ -1,0 +1,629 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quel che c’è Laboratorio Di Cucina | Authentic Roman Cuisine</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --gold:#d4af37;
+    --dark:#0f0f10;
+    --dark2:#171719;
+    --light:#f8f5ef;
+    --gray:#a8a8a8;
+    --card:#1b1b1d;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--dark);
+    color:white;
+    overflow-x:hidden;
+}
+
+.container{
+    width:min(1200px,90%);
+    margin:auto;
+}
+
+section{
+    padding:100px 0;
+}
+
+h1,h2,h3{
+    font-family:'Cormorant Garamond',serif;
+}
+
+.gold{
+    color:var(--gold);
+}
+
+/* NAV */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:999;
+    transition:.4s;
+    padding:20px 0;
+}
+
+nav.scrolled{
+    background:rgba(0,0,0,.9);
+    backdrop-filter:blur(10px);
+}
+
+.nav-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:2rem;
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--gold);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=2000');
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    max-width:800px;
+}
+
+.hero h1{
+    font-size:5rem;
+    line-height:1;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.15rem;
+    color:#ddd;
+    margin-bottom:35px;
+    max-width:650px;
+}
+
+.btn-group{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 30px;
+    border:none;
+    cursor:pointer;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:var(--gold);
+    color:black;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+}
+
+.btn-outline{
+    border:1px solid white;
+    color:white;
+}
+
+.btn-outline:hover{
+    background:white;
+    color:black;
+}
+
+/* ABOUT */
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:20px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:3.5rem;
+    margin-bottom:20px;
+}
+
+.section-sub{
+    text-align:center;
+    color:var(--gray);
+    margin-bottom:60px;
+}
+
+.about h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.about p{
+    color:#cfcfcf;
+    line-height:1.8;
+}
+
+/* MENU */
+
+.menu{
+    background:var(--dark2);
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:var(--card);
+    border-radius:18px;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card h3{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#bbb;
+}
+
+/* EXPERIENCE */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.feature{
+    padding:35px;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+}
+
+.feature h3{
+    font-size:2rem;
+    margin-bottom:15px;
+}
+
+/* REVIEWS */
+
+.review-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.review{
+    background:var(--card);
+    padding:30px;
+    border-radius:20px;
+}
+
+.stars{
+    color:var(--gold);
+    margin-bottom:15px;
+}
+
+/* RESERVATION */
+
+.reservation{
+    background:
+    linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2000');
+    background-size:cover;
+}
+
+.form{
+    max-width:700px;
+    margin:auto;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+input,textarea{
+    width:100%;
+    padding:16px;
+    background:#141414;
+    border:1px solid #333;
+    color:white;
+    border-radius:10px;
+}
+
+textarea{
+    min-height:140px;
+    resize:none;
+}
+
+.form button{
+    margin-top:15px;
+}
+
+/* LOCATION */
+
+.location{
+    text-align:center;
+}
+
+.location iframe{
+    width:100%;
+    height:450px;
+    border:0;
+    border-radius:20px;
+    margin-top:30px;
+}
+
+/* FOOTER */
+
+footer{
+    padding:40px 0;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,.08);
+    color:#aaa;
+}
+
+/* ANIMATIONS */
+
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:.8s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.hero h1{
+    font-size:3.5rem;
+}
+
+.grid{
+    grid-template-columns:1fr;
+}
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+.nav-links{
+    display:none;
+}
+
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+<div class="container nav-container">
+<div class="logo">Quel che c’è</div>
+
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#menu">Menu</a>
+<a href="#experience">Experience</a>
+<a href="#reviews">Reviews</a>
+<a href="#reservation">Reserve</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container hero-content fade">
+<h1>Authentic <span class="gold">Roman Cuisine</span></h1>
+
+<p>
+Experience handcrafted pasta, traditional recipes,
+and genuine Italian hospitality in the heart of Rome.
+Every dish tells a story of passion, heritage, and flavor.
+</p>
+
+<div class="btn-group">
+<a href="#reservation" class="btn btn-primary">Reserve a Table</a>
+<a href="#menu" class="btn btn-outline">Explore Menu</a>
+</div>
+</div>
+</section>
+
+<section id="about" class="about">
+<div class="container grid">
+<img class="fade" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1200">
+
+<div class="fade">
+<h2>Where Tradition Meets Passion</h2>
+
+<p>
+At Quel che c’è Laboratorio Di Cucina,
+our mission is simple: serve authentic Roman dishes
+prepared with fresh ingredients and timeless techniques.
+Guests can enjoy the unique experience of watching
+our chefs create each plate in our open kitchen.
+</p>
+</div>
+</div>
+</section>
+
+<section id="menu" class="menu">
+<div class="container">
+<h2 class="section-title">Signature Dishes</h2>
+<p class="section-sub">
+Classic Roman flavors crafted with excellence.
+</p>
+
+<div class="menu-grid">
+
+<div class="card fade">
+<img src="https://images.unsplash.com/photo-1608756687911-aa1599ab0386?q=80&w=1200">
+<div class="card-content">
+<h3>Carbonara</h3>
+<p>Traditional Roman pasta with rich creamy texture.</p>
+</div>
+</div>
+
+<div class="card fade">
+<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=1200">
+<div class="card-content">
+<h3>Cacio e Pepe</h3>
+<p>Simple, elegant and perfectly balanced.</p>
+</div>
+</div>
+
+<div class="card fade">
+<img src="https://images.unsplash.com/photo-1625944525533-473f1d2f9b1f?q=80&w=1200">
+<div class="card-content">
+<h3>Amatriciana</h3>
+<p>Authentic Roman recipe with deep flavor.</p>
+</div>
+</div>
+
+<div class="card fade">
+<img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=1200">
+<div class="card-content">
+<h3>Tiramisu</h3>
+<p>The perfect sweet ending to your meal.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="experience">
+<div class="container">
+<h2 class="section-title">Dining Experience</h2>
+
+<div class="features">
+
+<div class="feature fade">
+<h3>Open Kitchen</h3>
+<p>Watch every dish prepared with precision and passion.</p>
+</div>
+
+<div class="feature fade">
+<h3>Fresh Ingredients</h3>
+<p>Locally sourced products and seasonal specialties.</p>
+</div>
+
+<div class="feature fade">
+<h3>Roman Heritage</h3>
+<p>Traditional recipes preserved through generations.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="reviews">
+<div class="container">
+
+<h2 class="section-title">Guest Reviews</h2>
+
+<div class="review-grid">
+
+<div class="review fade">
+<div class="stars">★★★★★</div>
+<p>
+One of Rome's hidden gems. Incredible pasta
+and wonderful hospitality.
+</p>
+</div>
+
+<div class="review fade">
+<div class="stars">★★★★★</div>
+<p>
+Authentic flavors and a memorable atmosphere.
+Highly recommended.
+</p>
+</div>
+
+<div class="review fade">
+<div class="stars">★★★★★</div>
+<p>
+The open kitchen experience makes this restaurant
+truly special.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="reservation" class="reservation">
+<div class="container">
+
+<h2 class="section-title">Reserve Your Table</h2>
+
+<form class="form" id="bookingForm">
+
+<div class="form-grid">
+<input type="text" placeholder="Full Name" required>
+<input type="email" placeholder="Email Address" required>
+<input type="tel" placeholder="Phone Number" required>
+<input type="date" required>
+<input type="time" required>
+<input type="number" placeholder="Guests" required>
+</div>
+
+<br>
+
+<textarea placeholder="Special Requests"></textarea>
+
+<button class="btn btn-primary" type="submit">
+Book Reservation
+</button>
+
+</form>
+
+</div>
+</section>
+
+<section class="location">
+<div class="container">
+
+<h2 class="section-title">Visit Us</h2>
+
+<p>
+Via Torino 129, Rome, Italy
+</p>
+
+<iframe
+src="https://maps.google.com/maps?q=Via%20Torino%20129%20Rome&t=&z=15&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+</section>
+
+<footer>
+<div class="container">
+© 2026 Quel che c’è Laboratorio Di Cucina. All Rights Reserved.
+</div>
+</footer>
+
+<script>
+
+// Navbar
+
+window.addEventListener("scroll",()=>{
+
+document.getElementById("navbar")
+.classList.toggle("scrolled",window.scrollY>50);
+
+});
+
+// Reservation
+
+document.getElementById("bookingForm")
+.addEventListener("submit",(e)=>{
+
+e.preventDefault();
+
+alert("Thank you! Your reservation request has been received.");
+
+});
+
+// Scroll Animation
+
+const observer = new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+},{threshold:.2});
+
+document.querySelectorAll(".fade")
+.forEach(el=>observer.observe(el));
+
+</script>
+
+</body>
+</html>
+```
